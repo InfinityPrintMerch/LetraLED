@@ -1,0 +1,67 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#303030"><title>LetraLED Studio 3.1 · CAD</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body>
+<header class="topbar"><div class="brand"><span class="brand-mark">L<span></span></span><div><strong>LetraLED<span> Studio</span></strong><small>CAD WORKSPACE / 3.1</small></div></div><div class="top-actions"><button id="openFile" class="button">↥ <span>Importar SVG</span></button><button id="toggleLeft" class="button panel-switch" aria-expanded="true">▥ <span>Proyecto</span></button><button id="toggleRight" class="button panel-switch" aria-expanded="true">▤ <span>Inspector</span></button></div><div class="top-actions end"><button id="bodyDownload" class="button" disabled>↓ <span>Cuerpo STL</span></button><button id="plateDownload" class="button" disabled>↓ <span>Placa STL</span></button><button id="generate" class="button primary">↻ <span>Generar modelo</span></button></div></header>
+<main id="shell" class="shell"><aside id="leftPanel" class="side left"><div class="side-title"><div><small>01 / CONFIGURACIÓN</small><h2>Proyecto</h2></div><span class="pill">MM</span></div><nav class="tabs" aria-label="Herramientas del proyecto"><button class="tool-tab" data-tab="fileTab" type="button"><span class="tool-icon">↥</span><span>Archivo</span></button><button class="tool-tab" data-tab="sizeTab" type="button"><span class="tool-icon">◇</span><span>Contorno</span></button><button class="tool-tab" data-tab="holesTab" type="button"><span class="tool-icon">◉</span><span>Huecos</span></button></nav><div class="side-scroll"><div id="fileTab" class="tab-panel"><section class="settings-card">
+<div class="section-heading"><span class="step-number">01</span><div><h2>Archivo vectorial</h2><p>Contorno de la letra o logotipo</p></div></div>
+<label class="dropzone" for="file" id="drop">
+<input accept=".svg,image/svg+xml" id="file" type="file"/>
+<span aria-hidden="true" class="drop-icon">↑</span>
+<strong id="filename">Importar archivo SVG</strong>
+<small>Arrastra tu archivo aquí o haz clic para buscar</small>
+<span class="file-format">SVG · Máximo 5 MB</span>
+</label>
+<div class="file-meta"><span class="meta-dot"></span><span id="svginfo">Ejemplo incluido · Letra B</span></div>
+<div class="sample-buttons"><button class="button button-quiet" id="example" type="button">Ejemplo B</button><button class="button button-quiet" id="exampleA" type="button">Probar A</button><button class="button button-quiet" id="exampleO" type="button">Probar O</button></div>
+</section></div><div id="sizeTab" class="tab-panel" hidden><section class="settings-card">
+<div class="section-heading"><span class="step-number">02</span><div><h2>Dimensiones y contorno</h2><p>Medidas de referencia en milímetros</p></div></div>
+<label class="field">Conservar dimensiones del SVG<select id="referenceMode">
+<option selected="" value="body">Estructura · reducir placa</option>
+<option value="plate">Placa difusora · ampliar estructura</option>
+</select></label>
+<div class="info-note reference-note"><span class="info-icon">i</span><p id="referenceHelp">La estructura conserva el contorno de referencia. La placa se reduce según la pared y la holgura.</p></div>
+<div class="field-grid">
+<label class="field">Ancho <span>mm</span><input id="width" min="0.1" step="0.1" type="number" value="150"/></label>
+<label class="field">Alto <span>mm</span><input id="height" min="0.1" step="0.1" type="number" value="180"/></label>
+</div>
+<label class="check-row"><input checked="" id="lock" type="checkbox"/><span class="custom-check"></span><span>Mantener proporciones</span></label>
+<label class="field field-spaced">Offset de referencia <span>mm</span><input id="offset" step="0.1" type="number" value="0"/><small>Se aplica a la pieza elegida. Usa 0 para conservar el contorno sin cambios.</small></label>
+<label class="field field-spaced">Esquinas del offset<select id="join"><option value="round">Redondeadas</option><option value="miter">Rectas</option><option value="bevel">Chaflán</option></select></label>
+</section></div><div id="holesTab" class="tab-panel" hidden><section class="settings-card highlight-card">
+<div class="section-heading"><span class="step-number">03</span><div><h2>Huecos interiores</h2><p>Controla los contadores de A, B, O, P, R, etc.</p></div></div>
+<label class="field">Tratamiento de huecos<select id="holeMode">
+<option selected="" value="evenodd">Forzar huecos · recomendado</option>
+<option value="svg">Respetar regla original del SVG</option>
+<option value="fill">Rellenar huecos · sin perforaciones</option>
+</select></label>
+<div class="info-note"><span class="info-icon">i</span><p><b>Forzar huecos</b> reconoce contornos anidados aunque vengan como trazados separados o tengan la misma orientación. Usa “Rellenar” si quieres una letra completamente maciza.</p></div>
+</section></div></div><div class="side-bottom"><span class="dot"></span> Motor local · SVG → STL</div></aside>
+<section class="workspace"><div class="viewbar"><div class="view-title"><small>ESPACIO DE TRABAJO</small><strong>Vista de modelado</strong></div><div class="view-tools"><button id="orbit" class="button active" title="Girar modelo" aria-pressed="true">⟳ <span>Orbitar</span></button><button id="pan" class="button" title="Desplazar modelo" aria-pressed="false">✥ <span>Mover</span></button><button id="fit" class="button" title="Ajustar modelo al encuadre">⛶ <span>Encajar</span></button><button id="zoomOut" class="button square" title="Alejar">−</button><button id="zoomIn" class="button square" title="Acercar">+</button></div><div class="display-tools" role="group" aria-label="Apariencia del modelo"><label class="display-mode"><span>Estilo visual</span><select id="displayMode" aria-label="Estilo visual"><option value="shaded">Sombreado</option><option value="realistic">Realista</option><option value="edges" selected>Sombreado + aristas</option><option value="wire">Lineal · malla</option><option value="hidden">Líneas visibles</option></select></label><span class="display-separator"></span><label class="swatch-control" title="Color de la estructura"><input id="bodyColor" type="color" value="#abaeb3"><span>Carcasa</span></label><label class="swatch-control" title="Color de la placa difusora"><input id="plateColor" type="color" value="#e0e8d3"><span>Difusor</span></label><label class="grid-control" title="Mostrar cuadrícula CAD"><input id="showGrid" type="checkbox" checked><span>Malla</span></label><button class="button reset-display" id="resetDisplay" title="Restablecer apariencia" aria-label="Restablecer apariencia">↺</button></div></div>
+<div class="viewport"><canvas id="canvas" aria-label="Vista previa 3D"></canvas><div id="canvasEmpty" class="canvas-empty"><b>Tu modelo aparecerá aquí</b><small>Importa un SVG para comenzar</small></div><div class="view-badge"><span class="dot"></span><span id="viewName">Isométrica</span></div><div class="cube-wrap"><svg id="viewCube" viewBox="0 0 128 118" role="group" aria-label="Cubo de orientación 3D"></svg><select id="viewSelect" aria-label="Seleccionar orientación"></select><div class="cube-shortcuts"><button id="iso" title="Isométrica">ISO</button><button id="top" title="Superior">↑</button><button id="front" title="Frontal">F</button></div></div><div class="view-bottom"><label class="check-row plate-toggle"><input type="checkbox" id="showplate"><span>Placa instalada</span></label><span id="gridScale" class="grid-scale">Malla · mm</span><span id="zoomLabel">100%</span></div><div class="axis" aria-hidden="true"><span>↑ Z</span><span>↙ Y　X →</span></div></div>
+<div class="metrics"><div><small>CUERPO · ANCHO × ALTO</small><strong id="bodyXY">—</strong><span class="sr-only" id="mw">—</span><span class="sr-only" id="mh">—</span></div><div><small>PLACA · ANCHO × ALTO</small><strong id="plateXY">—</strong></div><div><small>ALTURA / APOYO (mm)</small><strong><span id="md">—</span> / <span id="ms">—</span></strong></div><div><small>HUECOS / REFERENCIA</small><strong><span id="mhole">—</span> · <span id="refResult">—</span></strong></div></div></section>
+<aside id="rightPanel" class="side right"><div class="side-title"><div><small>02 / PARÁMETROS</small><h2>Inspector</h2></div><span class="pill">3D</span></div><nav class="tabs" aria-label="Herramientas de construcción"><button class="tool-tab" data-tab="bodyTab" type="button"><span class="tool-icon">▣</span><span>Carcasa</span></button><button class="tool-tab" data-tab="plateTab" type="button"><span class="tool-icon">▱</span><span>Difusor</span></button></nav><div class="side-scroll inspector-scroll"><div id="bodyTab" class="tab-panel"><section class="settings-card">
+<div class="section-heading"><span class="step-number">04</span><div><h2>Cuerpo y cavidad LED</h2><p>Geometría de la carcasa</p></div></div>
+<div class="field-grid">
+<label class="field">Altura total <span>mm</span><input id="depth" min="0.1" step="0.1" type="number" value="30"/></label>
+<label class="field">Grosor fondo <span>mm</span><input id="base" min="0.05" step="0.1" type="number" value="2"/></label>
+<label class="field">Grosor pared <span>mm</span><input id="wall" min="0.05" step="0.1" type="number" value="2"/></label>
+<label class="field">Ancho del apoyo <span>mm</span><input id="ledge" min="0.01" step="0.1" type="number" value="1.5"/></label>
+</div>
+<label class="field field-spaced">Profundidad del escalón <span>mm</span><input id="recess" min="0.05" step="0.1" type="number" value="3"/><small>Distancia desde el borde superior hasta el apoyo de la placa.</small></label>
+</section></div><div id="plateTab" class="tab-panel" hidden><section class="settings-card">
+<div class="section-heading"><span class="step-number">05</span><div><h2>Placa difusora</h2><p>Separada del cuerpo para impresión</p></div></div>
+<div class="field-grid">
+<label class="field">Grosor placa <span>mm</span><input id="plate" min="0.05" step="0.1" type="number" value="2"/></label>
+<label class="field">Holgura por lado <span>mm</span><input id="clearance" min="0" step="0.05" type="number" value="0.25"/></label>
+</div>
+<label class="field field-spaced">Resolución de curvas<select id="resolution"><option value="0.5">Estándar · 0.5 mm</option><option value="0.2">Alta · 0.2 mm</option><option value="1">Rápida · 1 mm</option></select></label>
+</section></div></div><section class="diagram"><div class="diagram-header"><div><small>DISEÑO INTERNO</small><h3>Sección constructiva</h3></div><span class="pill">2D</span></div><svg id="sectionDrawing" viewBox="0 0 300 160" role="img" aria-label="Corte constructivo interactivo"></svg><div class="diagram-detail"><strong id="diagramTitle">Altura total</strong><span id="diagramValue">30 mm</span><p id="diagramHelp">Selecciona una medida para resaltar su función.</p></div><small class="diagram-note">Esquema orientativo · el STL se actualiza al generar.</small></section></aside></main>
+<footer class="statusbar"><div id="status" class="status-line" role="status" aria-live="polite"><span class="status-indicator"></span><span>Preparando modelo…</span></div><button id="warningsToggle" class="button tiny" type="button" aria-expanded="false">Avisos <span id="warningCount">0</span></button><span class="status-hint">Arrastra: girar · botón medio / Shift: mover · rueda: zoom</span><span class="version">v3.1</span><div id="warningPanel" class="warning-panel" hidden><strong>Avisos de fabricación</strong><div id="warnings" aria-live="polite"></div></div></footer><div aria-labelledby="busyTitle" aria-live="assertive" aria-modal="true" class="busy-overlay" hidden="" id="busyOverlay" role="dialog">
+<div class="busy-card">
+<div class="busy-spinner"><span></span><span></span><span></span></div>
+<span class="eyebrow">PROCESAMIENTO GEOMÉTRICO</span>
+<h2 id="busyTitle">Construyendo tu letra…</h2>
+<p id="busyText">Analizando contornos y preparando la geometría 3D.</p>
+<div class="progress-track"><span id="busyProgress"></span></div>
+<div class="busy-meta"><span>LetraLED Studio</span><span id="busyPercent">10%</span></div>
+<small>No cierres esta ventana ni realices otra acción mientras termina.</small>
+</div>
+</div><div id="svgmount" aria-hidden="true"></div><script src="/app.js"></script></body></html>
